@@ -2,6 +2,7 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const crypto = require('crypto');
+const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
@@ -11,6 +12,8 @@ const io = new Server(server, {
 
 const rooms = new Map();
 const PORT = process.env.PORT || 3000;
+// Hospedagem das artes das cartas
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (_req, res) => res.json({ service: 'RAMURA TCG Multiplayer', status: 'online' }));
 app.get('/health', (_req, res) => res.json({ ok: true, rooms: rooms.size }));
