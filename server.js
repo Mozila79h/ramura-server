@@ -38,7 +38,7 @@ const server = http.createServer(app);
 const PORT = Number(process.env.PORT) || 3000;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const MAX_ROOMS = Number(process.env.MAX_ROOMS) || 5000;
-const MAX_PAYLOAD_BYTES = Number(process.env.MAX_PAYLOAD_BYTES) || 64 * 1024;
+const MAX_PAYLOAD_BYTES = Number(process.env.MAX_PAYLOAD_BYTES) || 256 * 1024;
 const ROOM_CODE_LENGTH = 6;
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -265,6 +265,7 @@ io.on('connection', socket => {
         opponentName: getOpponent(room, id)?.player.playerName || 'Duelista',
         playerName: player.playerName,
         deck: player.cards.slice(),
+        opponentDeck: getOpponent(room, id)?.player.cards.slice() || [],
         revision: room.revision,
       });
     }
